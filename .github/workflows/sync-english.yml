@@ -6,7 +6,10 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
+  pull-requests: write
+  statuses: write
 
 concurrency:
   group: sync-english
@@ -14,23 +17,45 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASE: ${{ github.ref_name }}
+      BRANCH: sync-english
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
-        with:
-          ref: main
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
           bun-version-file: ".bun-version"
-      - run: bun scripts/sync-english.ts
-      - name: Commit changes
+      - name: Copy English texts
+        id: copy
         run: |
+          bun scripts/sync-english.ts
           if [ -z "$(git status --porcelain)" ]; then
             echo "English texts are up to date."
-            exit 0
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit --all --message "chore: sync English texts from the extension"
-          git push
       - name: Check translations
         run: bun scripts/check.ts
+      - name: Open and merge pull request
+        if: steps.copy.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --create "$BRANCH"
+          git commit --all --message "chore: sync English texts"
+          git push --force origin "$BRANCH"
+          bash scripts/report-check.sh
+          URL=$(gh pr list --head "$BRANCH" --base "$BASE" --state open --json url --jq '.[0].url // ""')
+          if [ -z "$URL" ]; then
+            URL=$(gh pr create --base "$BASE" --head "$BRANCH" --title "chore: sync English texts" --body "Copies the newest English texts. Translations that no longer fit them are removed and show in English.")
+          fi
+          for ATTEMPT in 1 2 3 4 5; do
+            sleep 5
+            gh pr merge "$URL" --squash --delete-branch && MERGED=true && break
+          done
+          [ "$MERGED" = true ]
+      # A merge made with this token does not start other workflows.
+      - name: Publish translation page
+        if: steps.copy.outputs.changed == 'true' && github.ref_name == github.event.repository.default_branch
+        run: gh workflow run pages.yml --ref "$BASE"

@@ -1,0 +1,60 @@
+name: Open pull request from translation
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  statuses: write
+
+concurrency:
+  group: translation-${{ github.event.issue.number }}
+
+jobs:
+  pull-request:
+    if: github.event.issue.state == 'open' && contains(github.event.issue.body, '"texts"')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: main
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version-file: ".bun-version"
+      - name: Read the texts
+        id: apply
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: bun scripts/apply-issue.ts
+      - name: Check translations
+        if: steps.apply.outputs.changed == 'true'
+        run: bun scripts/check.ts
+      - name: Open pull request
+        if: steps.apply.outputs.changed == 'true'
+        env:
+          BRANCH: translation/issue-${{ github.event.issue.number }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+          AUTHOR_ID: ${{ github.event.issue.user.id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --create "$BRANCH"
+          git add --all
+          git commit --author "$AUTHOR <$AUTHOR_ID+$AUTHOR@users.noreply.github.com>" --file "$RUNNER_TEMP/title.txt"
+          git push --force origin "$BRANCH"
+          bash scripts/report-check.sh
+          URL=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url // ""')
+          if [ -z "$URL" ]; then
+            URL=$(gh pr create --base main --head "$BRANCH" --title "$(cat "$RUNNER_TEMP/title.txt")" --body-file "$RUNNER_TEMP/pull-request.md")
+          else
+            gh pr edit "$URL" --body-file "$RUNNER_TEMP/pull-request.md"
+          fi
+          sed -i "s|PULL_REQUEST|$URL|" "$RUNNER_TEMP/comment.md"
+      - name: Answer
+        run: gh issue comment "$ISSUE_NUMBER" --body-file "$RUNNER_TEMP/comment.md"

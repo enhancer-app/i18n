@@ -1,0 +1,22 @@
+name: Translation
+description: Texts from the translation page
+title: "Translation"
+body:
+  - type: markdown
+    attributes:
+      value: "Use the [translation page](https://enhancer-app.github.io/i18n/). It opens this form for you."
+  - type: textarea
+    id: texts
+    attributes:
+      label: Texts
+      description: If this box is empty, paste your texts here. Then press Create.
+      render: json
+    validations:
+      required: true
+  - type: input
+    id: ai
+    attributes:
+      label: Was this translation done with the support of AI?
+      description: Write Yes or No.
+    validations:
+      required: true

@@ -420,7 +420,7 @@
 	"account.documents.privacy": "سياسة الخصوصية",
 	"account.documents.cookies": "سياسة ملفات تعريف الارتباط",
 	"account.legal.title": "راجع مستنداتنا المحدّثة",
-	"account.legal.description": "حدّثنا الطريقة التي نصف بها الخدمة ونتعامل بها مع بياناتك. افتح كل مستند، ثم أكّد لمواصلة استخدام حساب Enhancer الخاص بك.",
+	"account.legal.description": "حدّثنا المستندات أدناه. افتح كل مستند، ثم أكّد لمواصلة استخدام حساب Enhancer الخاص بك.",
 	"account.legal.documentVersion": "الإصدار {version}",
 	"account.legal.consent": "قرأتُ وأقبل {documents}.",
 	"account.legal.accepted.terms": "شروط الخدمة",

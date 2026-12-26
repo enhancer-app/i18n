@@ -1,0 +1,19 @@
+{
+	"name": "enhancer-i18n",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"check": "bun scripts/check.ts",
+		"fix": "bun scripts/check.ts --fix",
+		"typecheck": "tsc --noEmit",
+		"dev": "bun scripts/build-site.ts --serve",
+		"build": "bun scripts/build-site.ts"
+	},
+	"dependencies": {
+		"preact": "10.28.3"
+	},
+	"devDependencies": {
+		"@types/bun": "1.5.0",
+		"typescript": "5.9.3"
+	}
+}

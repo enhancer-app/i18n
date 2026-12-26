@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   check:
+    name: Check translations
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
@@ -19,3 +20,7 @@ jobs:
         with:
           bun-version-file: ".bun-version"
       - run: bun scripts/check.ts
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun test
+      - run: bun run build

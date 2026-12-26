@@ -402,7 +402,7 @@
 	"account.documents.privacy": "Polityka prywatności",
 	"account.documents.cookies": "Polityka plików cookie",
 	"account.legal.title": "Zapoznaj się z naszymi zaktualizowanymi dokumentami",
-	"account.legal.description": "Zaktualizowaliśmy to, jak opisujemy usługę i jak postępujemy z Twoimi danymi. Otwórz każdy dokument, a potem potwierdź, żeby dalej korzystać z konta Enhancera.",
+	"account.legal.description": "Zaktualizowaliśmy poniższe dokumenty. Otwórz każdy z nich, a potem potwierdź, żeby dalej korzystać z konta Enhancera.",
 	"account.legal.documentVersion": "Wersja {version}",
 	"account.legal.consent": "Potwierdzam zapoznanie się z treścią oraz akceptuję {documents}.",
 	"account.legal.accepted.terms": "Regulamin",
