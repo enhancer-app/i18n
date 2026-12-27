@@ -33,6 +33,25 @@ export const PROJECTS: Project[] = [
 			"welcome.scene": "Pictures in the tour",
 		},
 	},
+	{
+		id: "landing-page",
+		title: "Landing page",
+		sections: {
+			meta: "Page title and description",
+			nav: "Navigation",
+			hero: "Introduction",
+			stats: "Enhancer in numbers",
+			account: "For streamers",
+			faq: "Frequently asked questions",
+		},
+		groups: {
+			"hero.install": "Install buttons",
+			"features.art": "Stream and chat examples",
+			"principles.free": "Free features",
+			"principles.open": "Open source",
+			"principles.privacy": "Privacy",
+		},
+	},
 ];
 
 /** Different projects can use the same key, so outside of their files keys start with the project. */

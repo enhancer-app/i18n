@@ -7,22 +7,25 @@
 2. Write your texts. They are saved in your browser.
 3. Press **Send**, then **Create** on GitHub.
 
-We read every change before it goes to the extension.
+We read every change before it goes live on the website or in the extension.
 
 ## For developers
 
-- Every language is one file, such as [`extension/pl.json`](extension/pl.json). You can also edit it in a normal pull
+- Each project has one file per language, such as [`extension/pl.json`](extension/pl.json). You can also edit it in a pull
   request. Run `bun scripts/check.ts --fix` before you commit.
 - `extension/en.json` is a copy. English texts change in
   [enhancer-app/enhancer](https://github.com/enhancer-app/enhancer) and are copied here every night.
+- Edit the [landing page](landing-page) texts here, including [English](landing-page/en.json).
+  Keep the tags around the words they style, and keep `{release}` where the release name belongs.
+  A new language also needs a URL and a language menu entry on the website.
 - `ai.json` lists the languages made with the support of AI. Remove a language when somebody who knows it well has
   read the whole translation.
-- To add another project, such as a website, make a folder with its `en.json` and add it to
+- To add another project, make a folder with its `en.json` and add it to
   [`src/projects.ts`](src/projects.ts). The page, the checks and the workflows pick it up.
 - The page is in `site/`. Run `bun install` and `bun run dev` to see it.
 - The page opens an issue. The `translation.yml` workflow checks its texts and turns them into a pull request signed by
   their author.
-- A new language must also be added in the extension code. See
+- To add a language to the extension, follow
   [Translations](https://github.com/enhancer-app/enhancer/blob/master/docs/development.md#translations).
 
 ## License
