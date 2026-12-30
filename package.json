@@ -10,7 +10,7 @@
 		"build": "bun scripts/build-site.ts"
 	},
 	"dependencies": {
-		"preact": "10.28.3"
+		"preact": "10.29.8"
 	},
 	"devDependencies": {
 		"@types/bun": "1.5.0",
