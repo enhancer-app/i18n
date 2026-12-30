@@ -18,6 +18,8 @@ We read every change before it goes live on the website or in the extension.
 - Edit the [landing page](landing-page) texts here, including [English](landing-page/en.json).
   Keep the tags around the words they style, and keep `{release}` where the release name belongs.
   A new language also needs a URL and a language menu entry on the website.
+- The [dashboard](dashboard) uses [English](dashboard/en.json) as the source. Keep placeholders
+  such as `{name}` unchanged. You can move them to match the word order of your language.
 - `ai.json` lists the languages made with the support of AI. Remove a language when somebody who knows it well has
   read the whole translation.
 - To add another project, make a folder with its `en.json` and add it to
