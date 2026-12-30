@@ -608,6 +608,8 @@
 	"nav.renderError": "Nie udało się wyświetlić strony. Spróbuj ponownie. Jeśli problem nie zniknie, wyloguj się i zaloguj jeszcze raz.",
 	"nav.reference": "Numer błędu: {id}",
 	"nav.back": "Wróć do konta",
+	"nav.notFound": "Nie znaleziono strony",
+	"nav.notFoundHint": "Ta strona nie istnieje lub ma nowy adres.",
 	"nav.logoutError": "Nie udało się wylogować",
 	"invite.heading": "Zaproszenie do kanału",
 	"invite.invited": "Masz zaproszenie",

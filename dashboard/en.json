@@ -608,6 +608,8 @@
 	"nav.renderError": "We couldn’t display this page. Try again. If the problem continues, sign out and back in.",
 	"nav.reference": "Reference: {id}",
 	"nav.back": "Back to account",
+	"nav.notFound": "Page not found",
+	"nav.notFoundHint": "The page you requested does not exist or has moved.",
 	"nav.logoutError": "Could not sign out",
 	"invite.heading": "Channel invitation",
 	"invite.invited": "You’re invited",
