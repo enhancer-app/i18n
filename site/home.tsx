@@ -13,26 +13,33 @@ const COMMON_LANGUAGES =
 
 function LanguageRow({ code, translated, ai, total }: LanguageProgress & { total: number }) {
 	const left = total - translated;
+	const percent = left === 0 ? 100 : Math.min(99, Math.round((translated / total) * 100));
 	const unsent = unsentKeys(loadDrafts(code)).length;
 	return (
 		<li>
 			<a class="language" href={`#/${code}`}>
-				<span class="language-name" lang={code} dir={directionOf(code)}>
-					{nativeName(code)}
+				<span class="language-title">
+					<span class="language-name" lang={code} dir={directionOf(code)}>
+						{nativeName(code)}
+					</span>
+					<span class="language-english">
+						{englishName(code)}
+						{ai && <span class="ai-note">AI-assisted</span>}
+					</span>
 				</span>
-				<span class="language-english">
-					{englishName(code)}
-					{ai && ", done with the support of AI"}
+				<span class="language-progress">
+					<span class="language-bar" aria-hidden="true">
+						<span style={{ width: `${percent}%` }} />
+					</span>
+					{percent}%
 				</span>
 				<span class="language-state">
-					{unsent > 0 && <span class="language-unsent">{unsent} not sent</span>}
 					{left > 0 ? `${left} to translate` : "Complete"}
+					{unsent > 0 && <span class="language-unsent">{unsent} unsent</span>}
 				</span>
-				{left > 0 && translated > 0 && (
-					<span class="language-bar" aria-hidden="true">
-						<span style={{ transform: `scaleX(${translated / total})` }} />
-					</span>
-				)}
+				<span class="language-open" aria-hidden="true">
+					→
+				</span>
 			</a>
 		</li>
 	);
@@ -47,46 +54,50 @@ export function Home({ index }: { index: Index }) {
 		.sort((a, b) => a.name.localeCompare(b.name));
 
 	return (
-		<main class="home">
-			<Logo />
-			<h1>
-				Help translate <em>Enhancer</em>
-			</h1>
-			<p class="home-lead">
-				Pick a language, then fix a text or translate a missing one. You don't need to know how to code. We read every
-				change before it goes live.
-			</p>
-			<ul class="languages">
-				{index.languages.map((language) => (
-					<LanguageRow key={language.code} {...language} total={index.total} />
-				))}
-				{started.map((code) => (
-					<LanguageRow key={code} code={code} translated={0} ai={false} total={index.total} />
-				))}
-			</ul>
-			<form
-				class="add-language"
-				onSubmit={(event) => {
-					event.preventDefault();
-					if (added) location.hash = `#/${added}`;
-				}}
-			>
-				<label for="new-language">Your language is not here?</label>
-				<div class="add-language-row">
-					<select id="new-language" value={added} onChange={(event) => setAdded(event.currentTarget.value)}>
-						<option value="">Choose a language</option>
-						{available.map(({ code, name, native }) => (
-							<option key={code} value={code}>
-								{name === native ? name : `${name} (${native})`}
-							</option>
-						))}
-					</select>
-					<button type="submit" class="button" disabled={!added}>
-						Start
-					</button>
-				</div>
-				<p>You can start with a few texts. The rest stays in English.</p>
-			</form>
-		</main>
+		<>
+			<header class="bar">
+				<Logo />
+			</header>
+			<main class="home">
+				<h1>
+					Translate <span>Enhancer</span>
+				</h1>
+				<p class="home-lead">
+					Choose a language to review existing translations or fill in the gaps. We review every change before
+					publishing it.
+				</p>
+				<ul class="languages">
+					{index.languages.map((language) => (
+						<LanguageRow key={language.code} {...language} total={index.total} />
+					))}
+					{started.map((code) => (
+						<LanguageRow key={code} code={code} translated={0} ai={false} total={index.total} />
+					))}
+				</ul>
+				<form
+					class="add-language"
+					onSubmit={(event) => {
+						event.preventDefault();
+						if (added) location.hash = `#/${added}`;
+					}}
+				>
+					<label for="new-language">Start another language</label>
+					<div class="add-language-row">
+						<select id="new-language" value={added} onChange={(event) => setAdded(event.currentTarget.value)}>
+							<option value="">Choose a language</option>
+							{available.map(({ code, name, native }) => (
+								<option key={code} value={code}>
+									{name === native ? name : `${name} (${native})`}
+								</option>
+							))}
+						</select>
+						<button type="submit" class="button button-primary" disabled={!added}>
+							Start
+						</button>
+					</div>
+					<p>You can start with a few texts. The rest stays in English.</p>
+				</form>
+			</main>
+		</>
 	);
 }
