@@ -2,16 +2,7 @@ import { useEffect, useMemo, useState } from "preact/hooks";
 import { compareTokens, type Messages, splitTokens } from "../src/messages.ts";
 import { PROJECTS } from "../src/projects.ts";
 import { type Drafts, loadDrafts, reviewDrafts, saveDrafts, unsentKeys } from "./drafts.ts";
-import {
-	buildSections,
-	directionOf,
-	englishName,
-	type Entry,
-	entriesOf,
-	isTranslated,
-	nativeName,
-	type Section,
-} from "./entries.ts";
+import { buildSections, directionOf, englishName, type Entry, entriesOf, isTranslated, nativeName } from "./entries.ts";
 import { Logo } from "./logo.tsx";
 import { SendDialog } from "./send.tsx";
 
@@ -173,14 +164,22 @@ export function Editor({ language, english, current, ai }: Props) {
 		}))
 		.filter((section) => section.groups.length > 0);
 
-	const openSection = (section: Section) => {
-		setSectionId(section.id);
+	const openSection = (id: string) => {
+		setSectionId(id);
 		setFilter("all");
 		setQuery("");
 		scrollTo(0, 0);
 	};
 
-	const projects = PROJECTS.filter(({ id }) => sections.some((section) => section.project === id));
+	const projects = PROJECTS.map((project) => ({
+		...project,
+		sections: sections
+			.filter((section) => section.project === project.id)
+			.map((section) => ({
+				...section,
+				left: entriesOf([section]).filter(isLeft).length,
+			})),
+	})).filter((project) => project.sections.length);
 
 	const filters: [Filter, string, number][] = [
 		["all", "All", entries.length],
@@ -207,25 +206,43 @@ export function Editor({ language, english, current, ai }: Props) {
 					<a class="back" href="#/">
 						All languages
 					</a>
+					<select
+						class="section-picker"
+						aria-label="Choose a section"
+						value=""
+						onChange={(event) => {
+							openSection(event.currentTarget.value);
+							event.currentTarget.value = "";
+						}}
+					>
+						<option value="" disabled>
+							Go to section
+						</option>
+						{projects.map((project) => (
+							<optgroup key={project.id} label={project.title}>
+								{project.sections.map((section) => (
+									<option key={section.id} value={section.id}>
+										{section.title}
+										{section.left ? ` (${section.left})` : ""}
+									</option>
+								))}
+							</optgroup>
+						))}
+					</select>
 					{projects.map((project) => (
 						<div key={project.id} class="project" role="group" aria-labelledby={`project-${project.id}`}>
 							<h2 id={`project-${project.id}`}>{project.title}</h2>
-							{sections
-								.filter((section) => section.project === project.id)
-								.map((section) => {
-									const count = section.groups.flatMap((group) => group.entries).filter(isLeft).length;
-									return (
-										<button
-											key={section.id}
-											type="button"
-											aria-current={!isWide && section.id === sectionId ? "true" : undefined}
-											onClick={() => openSection(section)}
-										>
-											{section.title}
-											{count > 0 && <span class="count">{count}</span>}
-										</button>
-									);
-								})}
+							{project.sections.map((section) => (
+								<button
+									key={section.id}
+									type="button"
+									aria-current={!isWide && section.id === sectionId ? "true" : undefined}
+									onClick={() => openSection(section.id)}
+								>
+									{section.title}
+									{section.left > 0 && <span class="count">{section.left}</span>}
+								</button>
+							))}
 						</div>
 					))}
 				</nav>
@@ -238,33 +255,44 @@ export function Editor({ language, english, current, ai }: Props) {
 							</span>
 							<span class="texts-english">{englishName(language)}</span>
 						</h1>
-						{ai && (
-							<p>
-								This translation was done with the support of AI. Do you know {englishName(language)} well? Please
-								read it and fix what sounds wrong.
-							</p>
-						)}
 						<p>
-							Purple parts such as <span class="token">{"{platform}"}</span> are filled in by Enhancer. Keep them in
-							your text, in any place.
+							{ai && "AI helped translate these texts. Please check the wording. "}
+							Keep placeholders like <span class="token">{"{platform}"}</span> where they fit in your translation.
 						</p>
 					</div>
 
 					<div class="tools">
 						<input
 							type="search"
-							placeholder="Search in English or your language"
+							placeholder={`Search in English or ${englishName(language)}`}
 							aria-label="Search texts"
 							value={query}
-							onInput={(event) => setQuery(event.currentTarget.value)}
+							onInput={(event) => {
+								setQuery(event.currentTarget.value);
+								scrollTo(0, 0);
+							}}
 						/>
 						<div class="filters" role="group" aria-label="Show">
 							{filters.map(([id, label, count]) => (
-								<button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>
+								<button
+									key={id}
+									type="button"
+									aria-pressed={filter === id}
+									onClick={() => {
+										setFilter(id);
+										scrollTo(0, 0);
+									}}
+								>
 									{label} <span class="count">{count}</span>
 								</button>
 							))}
 						</div>
+						{visible.length > 0 && (
+							<div class="column-labels" aria-hidden="true">
+								<span>English</span>
+								<span>{englishName(language)}</span>
+							</div>
+						)}
 					</div>
 
 					{visible.length === 0 && (
@@ -281,9 +309,7 @@ export function Editor({ language, english, current, ai }: Props) {
 							<h2>
 								{section.title}
 								{projects.length > 1 && (
-									<span class="section-project">
-										{projects.find(({ id }) => id === section.project)?.title}
-									</span>
+									<span class="section-project">{projects.find(({ id }) => id === section.project)?.title}</span>
 								)}
 							</h2>
 							{section.groups.map((group) => (
