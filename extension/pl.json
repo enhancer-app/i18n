@@ -578,7 +578,6 @@
 	"welcome.scene.chatInput": "Wyślij wiadomość",
 	"welcome.scene.chatSendButton": "Czat",
 	"welcome.scene.latencyAlt": "Czat na żywo z Enhancerem: nagłówek pokazuje opóźnienie streamu. Gdy opóźnienie jest wysokie, Enhancer lekko przyspiesza odtwarzanie, aż stream znów będzie blisko na żywo.",
-	"welcome.scene.latencyTooltip": "Opóźnienie",
 	"welcome.scene.emoteBarAlt": "Czat na żywo z paskiem emotek Enhancera nad polem czatu. Kliknięcie emotki na pasku wstawia ją do pola, wiadomość zostaje wysłana, a pasek układa się na nowo według tego, jak często i jak niedawno używano każdej emotki.",
 	"welcome.scene.groupingAlt": "Czat na żywo z grupowaniem wiadomości w Enhancerze: gdy jedna osoba wysyła kilka wiadomości pod rząd, jej nick widać raz, nad pierwszą z nich.",
 	"welcome.scene.groupMessages": "Grupuj wiadomości",

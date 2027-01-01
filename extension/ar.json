@@ -606,7 +606,6 @@
 	"welcome.scene.chatInput": "إرسال رسالة",
 	"welcome.scene.chatSendButton": "الدردشة",
 	"welcome.scene.latencyAlt": "دردشة مباشرة مع Enhancer: تعرض الترويسة تأخير البث. وعندما يكون التأخير كبيرًا، يسرّع Enhancer التشغيل قليلًا حتى يقترب البث من المباشر مجددًا.",
-	"welcome.scene.latencyTooltip": "التأخير",
 	"welcome.scene.emoteBarAlt": "دردشة مباشرة مع شريط الإيموتات في Enhancer فوق حقل إدخال الدردشة. النقر على إيموت في الشريط يضعه في الحقل، ثم تُرسل الرسالة، ويُعاد ترتيب الشريط حسب كثرة استخدام كل إيموت وحداثة استخدامه.",
 	"welcome.scene.groupingAlt": "دردشة مباشرة مع تجميع الرسائل في Enhancer: عندما يرسل شخص عدة رسائل متتالية، يظهر اسمه مرة واحدة فوق أول رسالة.",
 	"welcome.scene.groupMessages": "تجميع الرسائل",
