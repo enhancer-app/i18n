@@ -386,6 +386,7 @@
 	"follows.pin.unpinChannel": "Odepnij kanał",
 	"follows.pin.pinStreamer": "Przypnij streamera",
 	"follows.pin.unpinStreamer": "Odepnij streamera",
+	"follows.pinnedRow.title": "Przypięte kanały",
 	"follows.list.showMore": "Pokaż więcej",
 	"follows.list.showLess": "Pokaż mniej",
 	"follows.menu.linkWithPlatform": "Powiąż z kanałem {platform}…",

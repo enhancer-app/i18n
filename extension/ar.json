@@ -406,6 +406,7 @@
 	"follows.pin.unpinChannel": "إلغاء تثبيت القناة",
 	"follows.pin.pinStreamer": "تثبيت مقدّم البث",
 	"follows.pin.unpinStreamer": "إلغاء تثبيت مقدّم البث",
+	"follows.pinnedRow.title": "القنوات المثبّتة",
 	"follows.list.showMore": "عرض المزيد",
 	"follows.list.showLess": "عرض أقل",
 	"follows.menu.linkWithPlatform": "الربط بقناة على {platform}…",
